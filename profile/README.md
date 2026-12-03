@@ -29,16 +29,16 @@ from Chef or simply no longer wants the burden of maintaining it alone. No cookb
 <!-- COOKBOOKS_START -->
 | Cookbook | Latest Change | Last Updated |
 | --- | --- | --- |
-| [docker](https://github.com/sous-chefs/docker) | [ci: publish cookbook as OCI artifact](https://github.com/sous-chefs/docker/pull/1349) | Nov 19, 2026 |
+| [java](https://github.com/sous-chefs/java) | [Update `java_certificate` to function on windows](https://github.com/sous-chefs/java/pull/723) | Dec 02, 2026 |
+| [homebrew](https://github.com/sous-chefs/homebrew) | [ci: publish OCI artifacts](https://github.com/sous-chefs/homebrew/pull/221) | Dec 02, 2026 |
+| [nginx](https://github.com/sous-chefs/nginx) | [chore(ci): cancel superseded pull request runs](https://github.com/sous-chefs/nginx/pull/679) | Dec 01, 2026 |
+| [aws](https://github.com/sous-chefs/aws) | [chore(main): release 10.1.0](https://github.com/sous-chefs/aws/pull/640) | Nov 27, 2026 |
+| [mariadb](https://github.com/sous-chefs/mariadb) | [fix: preserve passwords when granting privileges](https://github.com/sous-chefs/mariadb/pull/413) | Nov 26, 2026 |
+| [docker](https://github.com/sous-chefs/docker) | [fix: use official Rocky Linux and AlmaLinux Docker repositories](https://github.com/sous-chefs/docker/pull/1328) | Nov 19, 2026 |
 | [php](https://github.com/sous-chefs/php) | [chore(main): release 11.0.0](https://github.com/sous-chefs/php/pull/403) | Nov 19, 2026 |
-| [java](https://github.com/sous-chefs/java) | [ci: publish OCI artifacts](https://github.com/sous-chefs/java/pull/765) | Nov 19, 2026 |
-| [firewall](https://github.com/sous-chefs/firewall) | [chore(main): release 8.0.0](https://github.com/sous-chefs/firewall/pull/337) | Nov 19, 2026 |
-| [redisio](https://github.com/sous-chefs/redisio) | [fix: restore automatic release versioning](https://github.com/sous-chefs/redisio/pull/539) | Nov 19, 2026 |
+| [firewall](https://github.com/sous-chefs/firewall) | [feat: add an opt-in nftables firewall backend](https://github.com/sous-chefs/firewall/pull/324) | Nov 19, 2026 |
+| [redisio](https://github.com/sous-chefs/redisio) | [chore(main): release 8.1.0](https://github.com/sous-chefs/redisio/pull/540) | Nov 19, 2026 |
 | [nagios](https://github.com/sous-chefs/nagios) | [ci: publish OCI artifacts](https://github.com/sous-chefs/nagios/pull/714) | Nov 19, 2026 |
-| [yum-epel](https://github.com/sous-chefs/yum-epel) | [ci: publish cookbook OCI artifacts](https://github.com/sous-chefs/yum-epel/pull/125) | Nov 17, 2026 |
-| [hashicorp-vault](https://github.com/sous-chefs/hashicorp-vault) | [chore(main): release 7.0.0](https://github.com/sous-chefs/hashicorp-vault/pull/289) | Nov 14, 2026 |
-| [firefox](https://github.com/sous-chefs/firefox) | [ci: publish cookbook as OCI artifact](https://github.com/sous-chefs/firefox/pull/60) | Nov 14, 2026 |
-| [jenkins](https://github.com/sous-chefs/jenkins) | [ci: publish OCI artifacts](https://github.com/sous-chefs/jenkins/pull/869) | Nov 14, 2026 |
 <!-- COOKBOOKS_END -->
 
 ---
