@@ -31,27 +31,13 @@ name: "Prevent file change (read only)"
         default: false
 
 jobs:
-  prevent-metadata-change:
-    runs-on: ubuntu-latest
+  prevent-file-change:
+    uses: ./.github/workflows/prevent-file-change.yml
     permissions:
       pull-requests: read
-    steps:
-      - name: Prevent metadata.rb file change
-        uses: xalvarez/prevent-file-change-action@v3
-        with:
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          pattern: ${{ inputs.metadata_pattern }}
-          trustedAuthors: ${{ inputs.metadata_trusted_authors }}
-
-  prevent-workflow-change:
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
-    steps:
-      - name: Prevent workflow file change
-        uses: xalvarez/prevent-file-change-action@v3
-        with:
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          pattern: ${{ inputs.workflow_pattern }}
-          trustedAuthors: ${{ inputs.workflow_trusted_authors }}
-          allowNewFiles: ${{ inputs.workflow_allow_new_files }}
+    with:
+      metadata_pattern: ${{ inputs.metadata_pattern }}
+      metadata_trusted_authors: ${{ inputs.metadata_trusted_authors }}
+      workflow_pattern: ${{ inputs.workflow_pattern }}
+      workflow_trusted_authors: ${{ inputs.workflow_trusted_authors }}
+      workflow_allow_new_files: ${{ inputs.workflow_allow_new_files }}

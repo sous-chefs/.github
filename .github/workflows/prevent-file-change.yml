@@ -40,22 +40,47 @@ jobs:
     permissions:
       pull-requests: read
     steps:
+      - name: Check whether the pull request author is trusted
+        id: trust
+        shell: bash
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          TRUSTED_AUTHORS: ${{ inputs.metadata_trusted_authors }}
+        run: &check_trusted_author |
+          IFS=, read -r -a authors <<< "$TRUSTED_AUTHORS"
+          for author in "${authors[@]}"; do
+            author="${author#"${author%%[![:space:]]*}"}"
+            author="${author%"${author##*[![:space:]]}"}"
+            if [[ -n "$PR_AUTHOR" && "$author" == "$PR_AUTHOR" ]]; then
+              echo 'trusted=true' >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+
       - name: Prevent metadata.rb file change
+        if: steps.trust.outputs.trusted != 'true'
         uses: xalvarez/prevent-file-change-action@v3
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           pattern: ${{ inputs.metadata_pattern }}
-          trustedAuthors: ${{ inputs.metadata_trusted_authors }}
 
   prevent-workflow-change:
     runs-on: ubuntu-slim
     permissions:
       pull-requests: read
     steps:
+      - name: Check whether the pull request author is trusted
+        id: trust
+        shell: bash
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          TRUSTED_AUTHORS: ${{ inputs.workflow_trusted_authors }}
+        run: *check_trusted_author
+
       - name: Prevent workflow file change
+        if: steps.trust.outputs.trusted != 'true'
         uses: xalvarez/prevent-file-change-action@v3
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           pattern: ${{ inputs.workflow_pattern }}
-          trustedAuthors: ${{ inputs.workflow_trusted_authors }}
           allowNewFiles: ${{ inputs.workflow_allow_new_files }}
