@@ -29,16 +29,16 @@ from Chef or simply no longer wants the burden of maintaining it alone. No cookb
 <!-- COOKBOOKS_START -->
 | Cookbook | Latest Change | Last Updated |
 | --- | --- | --- |
-| [java](https://github.com/sous-chefs/java) | [Update `java_certificate` to function on windows](https://github.com/sous-chefs/java/pull/723) | Dec 02, 2026 |
+| [docker](https://github.com/sous-chefs/docker) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/docker/pull/1353) | Dec 10, 2026 |
+| [mysql](https://github.com/sous-chefs/mysql) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/mysql/pull/755) | Dec 07, 2026 |
+| [aws](https://github.com/sous-chefs/aws) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/aws/pull/678) | Dec 06, 2026 |
+| [java](https://github.com/sous-chefs/java) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/java/pull/768) | Dec 02, 2026 |
 | [homebrew](https://github.com/sous-chefs/homebrew) | [ci: publish OCI artifacts](https://github.com/sous-chefs/homebrew/pull/221) | Dec 02, 2026 |
-| [nginx](https://github.com/sous-chefs/nginx) | [chore(ci): cancel superseded pull request runs](https://github.com/sous-chefs/nginx/pull/679) | Dec 01, 2026 |
-| [aws](https://github.com/sous-chefs/aws) | [chore(main): release 10.1.0](https://github.com/sous-chefs/aws/pull/640) | Nov 27, 2026 |
+| [nginx](https://github.com/sous-chefs/nginx) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/nginx/pull/680) | Dec 01, 2026 |
 | [mariadb](https://github.com/sous-chefs/mariadb) | [fix: preserve passwords when granting privileges](https://github.com/sous-chefs/mariadb/pull/413) | Nov 26, 2026 |
-| [docker](https://github.com/sous-chefs/docker) | [fix: use official Rocky Linux and AlmaLinux Docker repositories](https://github.com/sous-chefs/docker/pull/1328) | Nov 19, 2026 |
-| [php](https://github.com/sous-chefs/php) | [chore(main): release 11.0.0](https://github.com/sous-chefs/php/pull/403) | Nov 19, 2026 |
-| [firewall](https://github.com/sous-chefs/firewall) | [feat: add an opt-in nftables firewall backend](https://github.com/sous-chefs/firewall/pull/324) | Nov 19, 2026 |
-| [redisio](https://github.com/sous-chefs/redisio) | [chore(main): release 8.1.0](https://github.com/sous-chefs/redisio/pull/540) | Nov 19, 2026 |
-| [nagios](https://github.com/sous-chefs/nagios) | [ci: publish OCI artifacts](https://github.com/sous-chefs/nagios/pull/714) | Nov 19, 2026 |
+| [php](https://github.com/sous-chefs/php) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/php/pull/406) | Nov 19, 2026 |
+| [firewall](https://github.com/sous-chefs/firewall) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/firewall/pull/343) | Nov 19, 2026 |
+| [redisio](https://github.com/sous-chefs/redisio) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/redisio/pull/542) | Nov 19, 2026 |
 <!-- COOKBOOKS_END -->
 
 ---
