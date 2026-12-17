@@ -29,16 +29,16 @@ from Chef or simply no longer wants the burden of maintaining it alone. No cookb
 <!-- COOKBOOKS_START -->
 | Cookbook | Latest Change | Last Updated |
 | --- | --- | --- |
-| [docker](https://github.com/sous-chefs/docker) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/docker/pull/1353) | Dec 10, 2026 |
+| [java](https://github.com/sous-chefs/java) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/java/pull/768) | Dec 17, 2026 |
+| [certificate](https://github.com/sous-chefs/certificate) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/certificate/pull/221) | Dec 16, 2026 |
+| [jenkins](https://github.com/sous-chefs/jenkins) | [ci: publish OCI artifacts](https://github.com/sous-chefs/jenkins/pull/869) | Dec 16, 2026 |
+| [docker](https://github.com/sous-chefs/docker) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/docker/pull/1353) | Dec 13, 2026 |
+| [aws](https://github.com/sous-chefs/aws) | [chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3](https://github.com/sous-chefs/aws/pull/679) | Dec 12, 2026 |
+| [nginx](https://github.com/sous-chefs/nginx) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/nginx/pull/680) | Dec 11, 2026 |
 | [mysql](https://github.com/sous-chefs/mysql) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/mysql/pull/755) | Dec 07, 2026 |
-| [aws](https://github.com/sous-chefs/aws) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/aws/pull/678) | Dec 06, 2026 |
-| [java](https://github.com/sous-chefs/java) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/java/pull/768) | Dec 02, 2026 |
 | [homebrew](https://github.com/sous-chefs/homebrew) | [ci: publish OCI artifacts](https://github.com/sous-chefs/homebrew/pull/221) | Dec 02, 2026 |
-| [nginx](https://github.com/sous-chefs/nginx) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/nginx/pull/680) | Dec 01, 2026 |
 | [mariadb](https://github.com/sous-chefs/mariadb) | [fix: preserve passwords when granting privileges](https://github.com/sous-chefs/mariadb/pull/413) | Nov 26, 2026 |
 | [php](https://github.com/sous-chefs/php) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/php/pull/406) | Nov 19, 2026 |
-| [firewall](https://github.com/sous-chefs/firewall) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/firewall/pull/343) | Nov 19, 2026 |
-| [redisio](https://github.com/sous-chefs/redisio) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/redisio/pull/542) | Nov 19, 2026 |
 <!-- COOKBOOKS_END -->
 
 ---
