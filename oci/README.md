@@ -1,7 +1,12 @@
 # Cookbook OCI publishing
 
 Enable `publish_oci: true` when calling `release-cookbook.yml`. It delegates to
-`publish-cookbook-oci.yml`, passing the release tag. OCI failures are non-blocking.
+`publish-cookbook-oci.yml`, passing the release tag. When enabled, OCI publication
+must succeed for the release workflow to pass. Supermarket runs independently.
+Transient GHCR failures during copy, attachment or tagging retry after 5, 10 and
+20 seconds. Other errors stop the job immediately. After resolving a failure,
+rerun the failed job to avoid repeating a successful Supermarket upload.
+
 To publish only OCI artifacts, also set `supermarket_publisher: none`. The default
 continues to publish to Supermarket using Cinc Workstation.
 

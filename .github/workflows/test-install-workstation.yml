@@ -3,6 +3,14 @@ name: Test install-workstation action
 
 "on":
   pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '.github/actions/install-workstation/**'
+      - '.github/tests/ci.rb'
+      - '.github/workflows/publish-cookbook-oci.yml'
+      - '.github/workflows/release-cookbook.yml'
+      - '.github/workflows/test-install-workstation.yml'
 
 jobs:
   detect-changes:
@@ -39,7 +47,9 @@ jobs:
           version: ${{ matrix.version }}
       - name: Verify chef command is available
         shell: bash
-        run: chef --version
+        run: |
+          chef --version
+          test "$(git config --get maintenance.auto)" = false
 
   check-markdown:
     runs-on: ubuntu-latest
@@ -67,6 +77,8 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v7
+      - name: Test Policyfile and OCI failure handling
+        run: ruby .github/tests/ci.rb
       - name: Run actionlint
         uses: raven-actions/actionlint@v2
 

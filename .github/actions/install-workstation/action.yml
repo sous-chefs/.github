@@ -60,6 +60,18 @@ runs:
         # Verify installation in the same session where PATH is already refreshed
         cinc --version
 
+    # Cinc stages Git dependencies immediately after cloning. Background
+    # maintenance can remove temporary commit-graph files during that copy.
+    - name: Keep Policyfile dependency clones stable
+      shell: bash
+      run: |
+        index=${GIT_CONFIG_COUNT:-0}
+        {
+          echo "GIT_CONFIG_KEY_$index=maintenance.auto"
+          echo "GIT_CONFIG_VALUE_$index=false"
+          echo "GIT_CONFIG_COUNT=$((index + 1))"
+        } >> "$GITHUB_ENV"
+
 branding:
   icon: download
   color: orange

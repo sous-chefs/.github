@@ -13,7 +13,6 @@ jobs:
   publish_oci:
     name: Publish OCI cookbook
     runs-on: ubuntu-latest
-    continue-on-error: true
     permissions:
       contents: read
       packages: write
@@ -113,15 +112,41 @@ jobs:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
           VERSION: ${{ steps.package.outputs.version }}
         run: |
+          set -euo pipefail
+          # The caller checks out the cookbook, so keep this helper in the reusable workflow.
+          publish() {
+            local attempt output status delay
+            local transient='timeout|timed out|connection reset|unexpected EOF|temporarily unavailable|too many requests'
+            transient+='|context deadline exceeded|connection refused|temporary failure in name resolution'
+            local http='(HTTP/[0-9.]+ |status( code)?:? |: |^)(429|5[0-9]{2})([ :]|$)'
+            for attempt in 1 2 3 4; do
+              if output=$(oras "$@" 2>&1); then
+                printf '%s\n' "$output"
+                return 0
+              else
+                status=$?
+              fi
+              printf '%s\n' "$output" >&2
+              # A freshly uploaded digest may not yet be visible to GHCR.
+              if (( attempt == 4 )) || ! grep -Eiq \
+                "$http|$transient|$DIGEST: not found" <<< "$output"; then
+                return "$status"
+              fi
+              delay=$((5 << (attempt - 1)))
+              echo "::warning::Retrying oras $1 in ${delay}s (attempt $((attempt + 1))/4)"
+              sleep "$delay"
+            done
+          }
+
           cp "$BUNDLE" attestation.sigstore.json
           bundle_type=$(jq -er '.mediaType' attestation.sigstore.json)
           subject="$REPOSITORY@$DIGEST"
-          oras cp --from-oci-layout "layout@$DIGEST" "$subject"
-          oras attach "$subject" --artifact-type "$bundle_type" "attestation.sigstore.json:$bundle_type"
-          oras attach "$subject" --artifact-type application/spdx+json sbom.spdx.json:application/spdx+json
-          oras tag "$subject" "$VERSION"
+          publish cp --from-oci-layout "layout@$DIGEST" "$subject"
+          publish attach "$subject" --artifact-type "$bundle_type" "attestation.sigstore.json:$bundle_type"
+          publish attach "$subject" --artifact-type application/spdx+json sbom.spdx.json:application/spdx+json
+          publish tag "$subject" "$VERSION"
           echo "Published signed cookbook $REPOSITORY:$VERSION ($DIGEST)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report publishing failure
         if: ${{ failure() }}
-        run: echo '::warning::OCI publication failed; existing cookbook publishing is unaffected.'
+        run: echo '::error::OCI publication failed. Check the failed step before retrying.'
