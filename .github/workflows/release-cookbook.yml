@@ -260,6 +260,8 @@ jobs:
         id: format-body
         if: ${{ needs.release-please.outputs.body != '' }}
         env:
+          RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/
+          TAG: ${{ needs.release-please.outputs.tag_name }}
           BODY: ${{ needs.release-please.outputs.body }}
         run: |
           formatted=$(printf '%s' "$BODY" | sed -E \
@@ -268,11 +270,34 @@ jobs:
             -e 's/\*\*([^*]+)\*\*/*\1*/g' \
             -e 's/\[([^]]+)\]\(([^)]+)\)/<\2|\1>/g' \
             -e 's/^([[:space:]]*)[*-][[:space:]]+/\1• /')
-          {
-            echo "body<<SLACK_EOF"
-            echo "$formatted"
-            echo "SLACK_EOF"
-          } >> "$GITHUB_OUTPUT"
+          FORMATTED="$formatted" python3 - <<'PYTHON'
+          import json
+          import os
+          from urllib.parse import quote
+
+          # Slack limits each section to 3,000 characters. Keep a long announcement
+          # under the message limit too, with a link to the complete release.
+          blocks = []
+          def section(text):
+              blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text}})
+
+          chunk = ""
+          for line in os.environ["FORMATTED"].splitlines():
+              if len(line) > 2800:
+                  line = line[:2799] + "…"
+              if chunk and len(chunk) + 1 + len(line) > 2800:
+                  section(chunk)
+                  chunk = ""
+                  if len(blocks) == 12:
+                      break
+              chunk = (chunk + "\n" + line).strip()
+          if chunk:
+              section(chunk)
+          url = os.environ["RELEASE_URL"] + quote(os.environ["TAG"], safe="")
+          section(f"<{url}|Full release notes>")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("blocks=" + json.dumps(blocks, ensure_ascii=False), file=output)
+          PYTHON
 
       - name: Reply to release message with release details
         if: ${{ needs.release-please.outputs.body != '' }}
@@ -284,8 +309,4 @@ jobs:
           payload: |
             channel: ${{ secrets.slack_channel_id }}
             thread_ts: "${{ steps.notify-slack.outputs.ts }}"
-            blocks:
-              - type: section
-                text:
-                  type: mrkdwn
-                  text: ${{ toJSON(steps.format-body.outputs.body) }}
+            blocks: ${{ steps.format-body.outputs.blocks }}
