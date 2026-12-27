@@ -8,6 +8,7 @@ name: Test install-workstation action
     paths:
       - '.github/actions/install-workstation/**'
       - '.github/tests/ci.rb'
+      - '.github/workflows/lint-unit.yml'
       - '.github/workflows/publish-cookbook-oci.yml'
       - '.github/workflows/release-cookbook.yml'
       - '.github/workflows/test-install-workstation.yml'
@@ -77,7 +78,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v7
-      - name: Test Policyfile and OCI failure handling
+      - name: Test chefignore, Policyfile and OCI handling
         run: ruby .github/tests/ci.rb
       - name: Run actionlint
         uses: raven-actions/actionlint@v2

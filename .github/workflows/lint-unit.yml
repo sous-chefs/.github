@@ -60,7 +60,21 @@ jobs:
         with:
           ruby-version: "3.2" # Match Chef Workstation 25's bundled Ruby
           bundler-cache: true
+      - name: Check chefignore
+        shell: ruby {0}
+        run: |
+          exit unless File.file?('metadata.rb')
+
+          # Match Chef::Cookbook::Chefignore, including globs that span directories.
+          patterns = File.file?('chefignore') ? File.readlines('chefignore').map(&:strip) : []
+          patterns.reject! { |line| line.empty? || line.start_with?('#') }
+          root = "vendor/bundle/ruby/#{RbConfig::CONFIG['ruby_version']}"
+          paths = ["#{root}/gems/example/lib/example.rb", "#{root}/specifications/example.gemspec"]
+          unless paths.all? { |path| patterns.any? { |glob| File.fnmatch?(glob, path) } }
+            abort '::error file=chefignore::Add vendor/* to chefignore so ChefSpec skips bundled gems.'
+          end
       - name: Run RSpec
+        id: specs
         run: |
           bundle exec rspec -f j -o tmp/rspec_results.json -f p
         shell: bash
@@ -69,7 +83,7 @@ jobs:
         with:
           token: ${{ secrets.token || secrets.GITHUB_TOKEN }}
           json-path: tmp/rspec_results.json
-        if: always() && github.event.pull_request.head.repo.fork == false
+        if: always() && steps.specs.outcome != 'skipped' && github.event.pull_request.head.repo.fork == false
 
   cookstyle:
     runs-on: ubuntu-latest
