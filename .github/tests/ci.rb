@@ -63,3 +63,25 @@ Dir.mktmpdir do |dir|
   end
 end
 puts 'Policyfile and OCI checks passed'
+
+lint = YAML.load_file('.github/workflows/lint-unit.yml')
+steps = lint.fetch('jobs').fetch('rspec').fetch('steps')
+check = steps.find { |step| step['name'] == 'Check chefignore' }.fetch('run')
+Dir.mktmpdir do |dir|
+  # Repositories without cookbook metadata can also call lint-unit.
+  system('ruby', '-e', check, chdir: dir, exception: true)
+  File.write(File.join(dir, 'metadata.rb'), '')
+  [
+    [nil, false],
+    ["# vendor/*\nspec\n", false],
+    ['vendor/bundle/*.rb', false],
+    ['vendor/*', true],
+    ["  vendor/bundle/**  \n", true]
+  ].each do |contents, expected|
+    File.write(File.join(dir, 'chefignore'), contents) if contents
+    log, status = Open3.capture2e('ruby', '-e', check, chdir: dir)
+    abort "Unexpected chefignore result for #{contents.inspect}: #{log}" unless status.success? == expected
+    abort 'Missing chefignore guidance' unless expected || log.include?('Add vendor/* to chefignore')
+  end
+end
+puts 'Chefignore checks passed'
