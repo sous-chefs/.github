@@ -29,16 +29,16 @@ from Chef or simply no longer wants the burden of maintaining it alone. No cookb
 <!-- COOKBOOKS_START -->
 | Cookbook | Latest Change | Last Updated |
 | --- | --- | --- |
+| [erlang](https://github.com/sous-chefs/erlang) | [chore(deps): update sous-chefs/.github action to v9.0.3](https://github.com/sous-chefs/erlang/pull/147) | Dec 30, 2026 |
+| [openssh](https://github.com/sous-chefs/openssh) | [chore(main): release 3.1.1](https://github.com/sous-chefs/openssh/pull/233) | Dec 29, 2026 |
+| [elasticsearch](https://github.com/sous-chefs/elasticsearch) | [chore(main): release 6.1.0](https://github.com/sous-chefs/elasticsearch/pull/852) | Dec 29, 2026 |
+| [nginx](https://github.com/sous-chefs/nginx) | [chore(main): release 12.4.0](https://github.com/sous-chefs/nginx/pull/683) | Dec 28, 2026 |
+| [chef-splunk](https://github.com/sous-chefs/chef-splunk) | [chore(main): release 10.0.1](https://github.com/sous-chefs/chef-splunk/pull/385) | Dec 24, 2026 |
+| [jenkins](https://github.com/sous-chefs/jenkins) | [feat: manage controller readiness, safe restarts, quiet mode, JCasC and configuration recovery](https://github.com/sous-chefs/jenkins/pull/879) | Dec 24, 2026 |
 | [apt](https://github.com/sous-chefs/apt) | [chore(main): release 8.1.0](https://github.com/sous-chefs/apt/pull/752) | Dec 23, 2026 |
-| [elasticsearch](https://github.com/sous-chefs/elasticsearch) | [chore(main): release 6.1.0](https://github.com/sous-chefs/elasticsearch/pull/852) | Dec 23, 2026 |
 | [pyenv](https://github.com/sous-chefs/pyenv) | [chore(main): release 5.1.0](https://github.com/sous-chefs/pyenv/pull/151) | Dec 22, 2026 |
 | [meta](https://github.com/sous-chefs/meta) | [feat: coordinate cookbook CI checks with Swamp](https://github.com/sous-chefs/meta/pull/148) | Dec 22, 2026 |
 | [grafana](https://github.com/sous-chefs/grafana) | [chore(main): release grafana 11.1.0](https://github.com/sous-chefs/grafana/pull/504) | Dec 22, 2026 |
-| [varnish](https://github.com/sous-chefs/varnish) | [chore(main): release 6.1.0](https://github.com/sous-chefs/varnish/pull/285) | Dec 22, 2026 |
-| [openldap](https://github.com/sous-chefs/openldap) | [chore(main): release 7.1.0](https://github.com/sous-chefs/openldap/pull/196) | Dec 22, 2026 |
-| [aws](https://github.com/sous-chefs/aws) | [chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3](https://github.com/sous-chefs/aws/pull/679) | Dec 21, 2026 |
-| [homebrew](https://github.com/sous-chefs/homebrew) | [chore(main): release 7.0.1](https://github.com/sous-chefs/homebrew/pull/225) | Dec 18, 2026 |
-| [winrm](https://github.com/sous-chefs/winrm) | [chore(main): release 5.0.1](https://github.com/sous-chefs/winrm/pull/94) | Dec 17, 2026 |
 <!-- COOKBOOKS_END -->
 
 ---
